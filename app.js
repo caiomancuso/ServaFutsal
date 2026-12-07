@@ -116,7 +116,7 @@
   }
 
   function tabelaElenco(ativos, titulo) {
-    var cols = [["nome", "Atleta"], ["presencas", "Jogos"], ["pres", "% Pres."], ["gols", "Gols"], ["gols_q1", "Liga 1ºQ"], ["gols_q2", "Liga 2ºQ"], ["media", "Média"]];
+    var cols = [["nome", "Atleta"], ["presencas", "Presenças"], ["pres", "% Pres."], ["gols", "Gols"], ["gols_q1", "Liga 1ºQ"], ["gols_q2", "Liga 2ºQ"], ["media", "Média"]];
     var rows = D.atletas.filter(function (a) { return a.ativo === ativos; }).map(function (a) {
       var o = {}; for (var k in a) o[k] = a[k];
       o.pres = a.jogos ? a.presencas / a.jogos : 0;
