@@ -12,7 +12,7 @@ Site estático (GitHub Pages) com banco de dados no Supabase (projeto `serva-fut
 | Página | Para quem | O que tem |
 |---|---|---|
 | `index.html` | Time (público, só leitura) | **Resumo:** último jogo, consolidado por quadro e artilharia. **Elenco:** atletas atuais e quem saiu do elenco. **Jogos:** todos os jogos da temporada. |
-| `admin.html` | Administrador (login) | **Lançar jogo:** placar por quadro, presença, gols, apito e horário. **Jogos:** editar/excluir e ver pendências. **Atletas:** incluir, marcar saída, excluir. **Ocorrências** e **Mensalidades**. |
+| `admin.html` | Administrador (login) | **Lançar jogo:** tipo (Liga com 1º e 2º quadro; Festival e Campeonato com quadro único), placar por quadro, presença, gols, apito e horário. **Jogos:** editar/excluir e ver pendências. **Atletas:** incluir, marcar saída, excluir. **Ocorrências** e **Mensalidades**. |
 
 No formulário de jogo, os campos de gols, apito e horário aparecem quando o atleta é marcado como **Presente**. O sistema avisa se a soma dos gols dos atletas não bate com o placar.
 

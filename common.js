@@ -44,8 +44,12 @@
   function totalPts(r) {
     return r.pts_presenca + r.pts_horario + r.pts_apito + r.pts_aviso + r.pts_gols + r.pts_hat_trick + r.pts_mensalidade + r.pts_ocorrencias;
   }
+  // Liga tem 1º e 2º quadro; festival e campeonato têm quadro único (gravado como quadro 1).
+  var TIPOS = { liga: "Liga", festival: "Festival", campeonato: "Campeonato" };
+  function quadrosDe(tipo) { return tipo && tipo !== "liga" ? [1] : [2, 1]; }
+  function nomeQuadro(tipo, n) { return tipo && tipo !== "liga" ? TIPOS[tipo] : n + "º Quadro"; }
   // Lança erro se a resposta do Supabase tiver erro; devolve data.
   function ok(res) { if (res.error) throw new Error(res.error.message || String(res.error)); return res.data; }
 
-  window.SERVA = { db: db, cfg: cfg, h: h, clear: clear, fmtData: fmtData, hoje: hoje, resultado: resultado, NOME_RES: NOME_RES, pct: pct, totalPts: totalPts, ok: ok };
+  window.SERVA = { db: db, cfg: cfg, h: h, clear: clear, fmtData: fmtData, hoje: hoje, resultado: resultado, NOME_RES: NOME_RES, pct: pct, totalPts: totalPts, ok: ok, TIPOS: TIPOS, quadrosDe: quadrosDe, nomeQuadro: nomeQuadro };
 })();

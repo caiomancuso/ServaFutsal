@@ -13,7 +13,7 @@
 
   function carregar() {
     return Promise.all([
-      db.from("partidas").select("id,data,adversario,obs,quadros(quadro,gols_pro,gols_contra)").order("data", { ascending: false }),
+      db.from("partidas").select("id,data,adversario,tipo,obs,quadros(quadro,gols_pro,gols_contra)").order("data", { ascending: false }),
       db.from("v_atletas_stats").select("*"),
       db.from("gols").select("partida_id,atleta_id,quadro,qtd")
     ]).then(function (r) {
@@ -44,10 +44,12 @@
     return h("div", { class: "dbadge" }, h("b", null, p[2]), h("span", null, MESES[Number(p[1]) - 1]));
   }
 
+  // n = quadro da Liga (1 ou 2); n = 0 reúne festivais e campeonatos.
   function statsQuadro(n) {
     var s = { j: 0, v: 0, e: 0, d: 0, gp: 0, gc: 0, forma: [] };
     D.partidas.forEach(function (p) {
-      var q = quadroDe(p, n);
+      if ((p.tipo === "liga") !== (n > 0)) return;
+      var q = quadroDe(p, n || 1);
       if (!q) return;
       var r = S.resultado(q);
       s.j++; s[r.toLowerCase()]++; s.gp += q.gols_pro; s.gc += q.gols_contra;
@@ -61,7 +63,7 @@
     var saldo = s.gp - s.gc;
     var ap = s.j ? (3 * s.v + s.e) / (3 * s.j) : 0;
     return h("section", { class: "card stat" },
-      h("h2", null, n + "º Quadro"),
+      h("h2", null, n ? "Liga · " + n + "º Quadro" : "Festivais e campeonatos"),
       h("div", { class: "stat-top" },
         h("div", { class: "ring", style: "--p:" + Math.round(ap * 100), title: "Pontos conquistados ÷ pontos disputados (vitória 3, empate 1)" },
           h("div", null, h("b", null, S.pct(ap)), h("span", null, "aprov."))),
@@ -83,7 +85,7 @@
     if (!q) return null;
     var r = S.resultado(q);
     return h("div", { class: "board " + r },
-      h("div", { class: "board-hd" }, h("span", null, n + "º Quadro"), h("span", { class: "tag " + r }, S.NOME_RES[r])),
+      h("div", { class: "board-hd" }, h("span", null, S.nomeQuadro(p.tipo, n)), h("span", { class: "tag " + r }, S.NOME_RES[r])),
       h("div", { class: "board-score" },
         h("span", { class: "tm" }, "SERVA"),
         h("div", { class: "nums" }, h("b", null, q.gols_pro), h("i", null, ":"), h("b", { class: "opp" }, q.gols_contra)),
@@ -99,8 +101,9 @@
       ult ? h("section", { class: "match" },
         h("div", { class: "match-hd" }, dataBadge(ult.data),
           h("div", null, h("span", { class: "kicker" }, "Último jogo"), h("strong", null, "SERVA x " + ult.adversario))),
-        h("div", { class: "grid2" }, placar(ult, 2), placar(ult, 1))) : null,
+        h("div", { class: ult.tipo === "liga" ? "grid2" : null }, S.quadrosDe(ult.tipo).map(function (n) { return placar(ult, n); }))) : null,
       h("div", { class: "grid2" }, cardQuadro(1), cardQuadro(2)),
+      statsQuadro(0).j ? cardQuadro(0) : null,
       h("section", { class: "card" }, h("h2", null, "Artilharia"),
         h("ol", { class: "scorers" }, top.map(function (a, i) {
           return h("li", { class: (i === 0 ? "lead" : "") + (i < 3 ? " m" + (i + 1) : "") + (a.ativo ? "" : " out") },
@@ -113,7 +116,7 @@
   }
 
   function tabelaElenco(ativos, titulo) {
-    var cols = [["nome", "Atleta"], ["presencas", "Jogos"], ["pres", "% Pres."], ["gols", "Gols"], ["gols_q1", "1ºQ"], ["gols_q2", "2ºQ"], ["media", "Média"]];
+    var cols = [["nome", "Atleta"], ["presencas", "Jogos"], ["pres", "% Pres."], ["gols", "Gols"], ["gols_q1", "Liga 1ºQ"], ["gols_q2", "Liga 2ºQ"], ["media", "Média"]];
     var rows = D.atletas.filter(function (a) { return a.ativo === ativos; }).map(function (a) {
       var o = {}; for (var k in a) o[k] = a[k];
       o.pres = a.jogos ? a.presencas / a.jogos : 0;
@@ -153,13 +156,13 @@
         return h("article", { class: "game" }, dataBadge(p.data),
           h("div", { class: "game-body" },
             h("strong", null, p.adversario),
-            [2, 1].map(function (n) {
+            S.quadrosDe(p.tipo).map(function (n) {
               var q = quadroDe(p, n);
               if (!q) return null;
               var r = S.resultado(q);
               var gs = golsDe(p.id, n).map(function (g) { return D.nomes[g.atleta_id] + (g.qtd > 1 ? " ×" + g.qtd : ""); }).join(", ");
               return h("div", { class: "qline" },
-                h("span", { class: "ql" }, n + "ºQ"),
+                h("span", { class: "ql" }, p.tipo === "liga" ? n + "ºQ" : S.TIPOS[p.tipo]),
                 h("span", { class: "sc " + r }, q.gols_pro + " : " + q.gols_contra),
                 h("span", { class: "who" }, gs));
             })));

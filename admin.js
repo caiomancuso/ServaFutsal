@@ -63,7 +63,7 @@
   function recarregar() {
     return Promise.all([
       db.from("atletas").select("*").order("nome"),
-      db.from("partidas").select("id,data,adversario,obs,quadros(*)").order("data", { ascending: false }),
+      db.from("partidas").select("id,data,adversario,tipo,obs,quadros(*)").order("data", { ascending: false }),
       db.from("regras_pontos").select("*").order("ordem"),
       db.from("v_pendencias").select("*").order("data")
     ]).then(function (r) {
@@ -80,6 +80,7 @@
       id: partida ? partida.id : null,
       data: partida ? partida.data : S.hoje(),
       adversario: partida ? partida.adversario : "",
+      tipo: partida && partida.tipo ? partida.tipo : "liga",
       obs: partida && partida.obs ? partida.obs : "",
       q: { 1: { gp: "", gc: "", ca: 0, cv: 0 }, 2: { gp: "", gc: "", ca: 0, cv: 0 } },
       linhas: [], golsOriginais: gols || []
@@ -123,15 +124,16 @@
     var erros = [], alertas = [];
     if (!F.data) erros.push("Informe a data.");
     if (!F.adversario.trim()) erros.push("Informe o adversário.");
-    [2, 1].forEach(function (n) {
+    S.quadrosDe(F.tipo).forEach(function (n) {
+      var nq = S.nomeQuadro(F.tipo, n);
       var gp = num(F.q[n].gp), gc = num(F.q[n].gc);
-      if (gp === null || gc === null || gp < 0 || gc < 0) { erros.push("Informe o placar do " + n + "º quadro."); return; }
+      if (gp === null || gc === null || gp < 0 || gc < 0) { erros.push("Informe o placar: " + nq + "."); return; }
       var s = somaGols(n);
-      if (s > gp) erros.push(n + "º quadro: " + s + " gols lançados para os atletas, mas o placar tem " + gp + ".");
-      else if (s < gp) alertas.push(n + "º quadro: faltam " + (gp - s) + " gol(s) sem autor (gol contra do adversário?).");
+      if (s > gp) erros.push(nq + ": " + s + " gols lançados para os atletas, mas o placar tem " + gp + ".");
+      else if (s < gp) alertas.push(nq + ": faltam " + (gp - s) + " gol(s) sem autor (gol contra do adversário?).");
     });
     F.linhas.forEach(function (l) {
-      if (!l.presente && (l.g1 || l.g2 || l.apitos)) erros.push(l.atleta.nome + " tem gol ou apito lançado, mas está ausente.");
+      if (!l.presente && (l.g1 || (F.tipo === "liga" && l.g2) || l.apitos)) erros.push(l.atleta.nome + " tem gol ou apito lançado, mas está ausente.");
     });
     if (!F.linhas.some(function (l) { return l.presente; })) alertas.push("Nenhum atleta marcado como presente.");
     return { erros: erros, alertas: alertas };
@@ -141,16 +143,22 @@
     var pr = problemasForm();
     if (pr.erros.length) { msg("err", pr.erros.join(" ")); render(); window.scrollTo(0, 0); return; }
     if (pr.alertas.length && !window.confirm("Atenção:\n- " + pr.alertas.join("\n- ") + "\n\nSalvar mesmo assim?")) return;
-    var base = { data: F.data, adversario: F.adversario.trim(), obs: F.obs.trim() || null };
+    var unico = F.tipo !== "liga";
+    var temSegundo = F.q[2].gp !== "" || F.q[2].gc !== "" || somaGols(2) > 0;
+    if (unico && temSegundo && !window.confirm(S.TIPOS[F.tipo] + " tem quadro único. O placar e os gols do 2º quadro deste jogo serão apagados. Continuar?")) return;
+    var base = { data: F.data, adversario: F.adversario.trim(), tipo: F.tipo, obs: F.obs.trim() || null };
     var passo = F.id
       ? db.from("partidas").update(base).eq("id", F.id).select("id").single()
       : db.from("partidas").insert(base).select("id").single();
     var pid;
     passo.then(function (r) {
       pid = S.ok(r).id; F.id = pid;
-      return db.from("quadros").upsert([1, 2].map(function (n) {
+      return db.from("quadros").upsert(S.quadrosDe(F.tipo).map(function (n) {
         return { partida_id: pid, quadro: n, gols_pro: num(F.q[n].gp), gols_contra: num(F.q[n].gc), cartoes_amarelos: num(F.q[n].ca) || 0, cartoes_vermelhos: num(F.q[n].cv) || 0 };
       }));
+    }).then(function (r) {
+      S.ok(r);
+      return unico ? db.from("quadros").delete().eq("partida_id", pid).eq("quadro", 2) : r;
     }).then(function (r) {
       S.ok(r);
       return db.from("participacao").upsert(F.linhas.map(function (l) {
@@ -161,7 +169,7 @@
       var novos = [];
       F.linhas.forEach(function (l) {
         if (l.g1 > 0) novos.push({ partida_id: pid, atleta_id: l.atleta.id, quadro: 1, qtd: l.g1 });
-        if (l.g2 > 0) novos.push({ partida_id: pid, atleta_id: l.atleta.id, quadro: 2, qtd: l.g2 });
+        if (!unico && l.g2 > 0) novos.push({ partida_id: pid, atleta_id: l.atleta.id, quadro: 2, qtd: l.g2 });
       });
       return novos.length ? db.from("gols").upsert(novos).then(function (x) { S.ok(x); return novos; }) : novos;
     }).then(function (novos) {
@@ -215,7 +223,7 @@
     }
     checks[n] = h("div", { class: "check" });
     return h("div", { class: "qbox" },
-      h("h3", null, n + "º Quadro"),
+      h("h3", null, F.tipo === "liga" ? n + "º Quadro" : "Quadro único"),
       h("div", { class: "placar" }, h("span", null, "SERVA"), campo("gp", { "aria-label": "Gols pró" }), h("span", null, "x"), campo("gc", { "aria-label": "Gols contra" })),
       checks[n],
       h("div", { class: "row", style: "margin-top:10px" },
@@ -236,8 +244,8 @@
           return h("button", { type: "button", class: "toggle" + (l.no_horario === v ? " " + cls : ""), onclick: function () { l.no_horario = l.no_horario === v ? null : v; desenhar(); } }, txt);
         }
         box.appendChild(h("div", { class: "extra" },
-          stepper("Gols 2ºQ", function () { return l.g2; }, function (v) { l.g2 = v; }, 30),
-          stepper("Gols 1ºQ", function () { return l.g1; }, function (v) { l.g1 = v; }, 30),
+          F.tipo === "liga" ? stepper("Gols 2ºQ", function () { return l.g2; }, function (v) { l.g2 = v; }, 30) : null,
+          stepper(F.tipo === "liga" ? "Gols 1ºQ" : "Gols", function () { return l.g1; }, function (v) { l.g1 = v; }, 30),
           stepper("Apitou", function () { return l.apitos; }, function (v) { l.apitos = v; }, 2),
           h("span", { class: "seg" }, "Horário", hor(true, "No horário", "on"), hor(false, "Atrasou", "no"))));
       } else {
@@ -257,14 +265,17 @@
     adv.oninput = function () { F.adversario = adv.value; };
     var obs = h("input", { type: "text", value: F.obs, placeholder: "Opcional" });
     obs.oninput = function () { F.obs = obs.value; };
+    var tipo = h("select", null, Object.keys(S.TIPOS).map(function (k) { return h("option", { value: k, selected: F.tipo === k }, S.TIPOS[k]); }));
+    tipo.onchange = function () { F.tipo = tipo.value; render(); };
+    checks = {};
     var vistos = {};
     var lista = h("datalist", { id: "advs" }, D.partidas.filter(function (p) { if (vistos[p.adversario]) return false; vistos[p.adversario] = 1; return true; }).map(function (p) { return h("option", { value: p.adversario }); }));
     var out = [
       h("div", { class: "card" },
         h("h2", null, F.id ? "Editando jogo" : "Novo jogo"),
-        h("div", { class: "row" }, h("label", { class: "f" }, "Data", data), h("label", { class: "f" }, "Adversário", adv, lista)),
+        h("div", { class: "row" }, h("label", { class: "f" }, "Data", data), h("label", { class: "f" }, "Adversário", adv, lista), h("label", { class: "f" }, "Tipo de jogo", tipo)),
         h("label", { class: "f" }, "Observação", obs),
-        h("div", { class: "grid2" }, caixaQuadro(2), caixaQuadro(1))),
+        h("div", { class: F.tipo === "liga" ? "grid2" : null }, S.quadrosDe(F.tipo).map(caixaQuadro))),
       h("div", { class: "card" }, h("h2", null, "Atletas"), h("p", { style: "color:var(--muted);font-size:13px;margin:0 0 6px" }, "Toque em Ausente para marcar presença. Os campos de gols, apito e horário aparecem para quem está presente."), F.linhas.map(linhaAtleta)),
       h("div", { class: "sticky-save" },
         h("button", { class: "btn primary", onclick: salvar }, F.id ? "Salvar alterações" : "Salvar jogo"),
@@ -276,18 +287,18 @@
 
   function viewJogos() {
     var pend = {};
-    D.pendencias.forEach(function (x) { (pend[x.partida_id] = pend[x.partida_id] || []).push(x.quadro + "ºQ: " + x.problema); });
+    D.pendencias.forEach(function (x) { (pend[x.partida_id] = pend[x.partida_id] || []).push(x); });
     return [
       D.pendencias.length ? h("div", { class: "warn" }, D.pendencias.length + " pendência(s) de dados para revisar nos jogos marcados abaixo.") : null,
       h("div", { class: "card" }, h("h2", null, D.partidas.length + " jogos"),
         D.partidas.map(function (p) {
-          var placar = [2, 1].map(function (n) {
+          var placar = S.quadrosDe(p.tipo).map(function (n) {
             var q = p.quadros.filter(function (x) { return x.quadro === n; })[0];
-            return q ? n + "ºQ " + q.gols_pro + "x" + q.gols_contra : "";
+            return q ? (p.tipo === "liga" ? n + "ºQ " : "") + q.gols_pro + "x" + q.gols_contra : "";
           }).join(" · ");
           return h("div", { class: "list-item" },
-            h("div", { class: "grow" }, h("b", null, p.adversario), h("small", null, S.fmtData(p.data, true) + " · " + placar),
-              pend[p.id] ? h("small", { style: "color:var(--amber)" }, "⚠ " + pend[p.id].join(" | ")) : null),
+            h("div", { class: "grow" }, h("b", null, p.adversario), h("small", null, S.fmtData(p.data, true) + " · " + S.TIPOS[p.tipo] + " · " + placar),
+              pend[p.id] ? h("small", { style: "color:var(--amber)" }, "⚠ " + pend[p.id].map(function (x) { return (p.tipo === "liga" ? x.quadro + "ºQ: " : "") + x.problema; }).join(" | ")) : null),
             h("button", { class: "btn small", onclick: (function (x) { return function () { abrirPartida(x); }; })(p) }, "Editar"),
             h("button", { class: "btn small danger", onclick: (function (x) { return function () { excluirPartida(x); }; })(p) }, "Excluir"));
         }))

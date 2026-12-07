@@ -231,7 +231,7 @@ tr.out td { color: var(--muted); } tr.out td:first-child { text-decoration: line
 .game-body { flex: 1; min-width: 0; }
 .game-body strong { display: block; margin-bottom: 8px; font: italic 800 22px/1 var(--disp); text-transform: uppercase; letter-spacing: .02em; }
 .qline { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; }
-.qline .ql { flex: none; width: 28px; font: 700 12px/1 var(--disp); letter-spacing: .1em; color: var(--muted); }
+.qline .ql { flex: none; min-width: 28px; font: 700 12px/1 var(--disp); letter-spacing: .1em; color: var(--muted); }
 .qline .sc { flex: none; min-width: 62px; text-align: center; padding: 4px 8px; border-radius: 9px; font: 800 17px/1 var(--disp); font-variant-numeric: tabular-nums; background: rgba(255, 255, 255, .1); }
 .qline .sc.V { background: var(--green-soft); color: var(--green); }
 .qline .sc.D { background: var(--red-soft); color: var(--red); }
