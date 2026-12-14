@@ -4,23 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SERVA Futsal</title>
-<meta name="theme-color" content="#ce2939">
+<meta name="theme-color" content="#06110c">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,400..900;1,50..150,700..900&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rebrand.css?v=5">
 </head>
 <body>
-<div class="flag"></div>
-<header class="top">
-  <img class="logo" src="logo.png" alt="Escudo do SERVA" width="56" height="56">
-  <h1>SERVA <span>FUTSAL</span></h1>
-  <div class="sub" id="sub">Temporada</div>
-  <a class="link" href="admin.html">Admin</a>
-</header>
-<nav class="tabs" id="tabs"></nav>
-<main id="main"><div class="loading">Carregando…</div></main>
+<div class="bar">
+  <img class="crest" id="crest" alt="Escudo do SERVA" src="logo.png" width="64" height="64">
+  <div class="years" id="years" role="group" aria-label="Temporada"></div>
+</div>
+
+<main id="v-resumo">
+  <header class="hero">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="title">
+      <p>DESDE 1959 · FUTSAL</p>
+      <h1>Serva<span id="yy" aria-live="polite">Temporada</span></h1>
+      <small id="sub">Arraste a bola.</small>
+    </div>
+  </header>
+  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
+  <div id="resumo-body"><section class="empty"><p>Carregando…</p></section></div>
+</main>
+
+<main id="v-elenco" hidden>
+  <section class="page"><h2>Elenco<em class="yl"></em></h2>
+    <div class="chips" id="ord" role="group" aria-label="Ordenar por"><button data-k="gols" aria-pressed="true">Gols</button><button data-k="pres" aria-pressed="false">Presenças</button><button data-k="nome" aria-pressed="false">Nome</button></div>
+    <div id="ativos"></div>
+    <details><summary>Saíram do elenco</summary><div id="saiu"></div></details>
+  </section>
+</main>
+
+<main id="v-jogos" hidden>
+  <section class="page"><h2>Jogos<em class="yl"></em></h2>
+    <div class="chips" id="fil" role="group" aria-label="Filtrar"><button data-k="" aria-pressed="true">Todos</button><button data-k="liga" aria-pressed="false">Liga</button><button data-k="outros" aria-pressed="false">Festival e campeonato</button></div>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<footer>SERVA Futsal · <a href="admin.html">Admin</a></footer>
+<nav class="nav"><button data-v="resumo" aria-current="page">Resumo</button><button data-v="elenco">Elenco</button><button data-v="jogos">Jogos</button></nav>
+
 <script src="vendor/supabase.js"></script>
 <script src="config.js?v=3"></script>
 <script src="common.js?v=3"></script>
-<script src="app.js?v=4"></script>
+<script src="vendor/three.min.js"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

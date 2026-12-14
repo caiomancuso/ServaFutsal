@@ -20,12 +20,13 @@ No formulário de jogo, os campos de gols, apito e horário aparecem quando o at
 
 | Arquivo | Função |
 |---|---|
-| `index.html`, `app.js` | Painel público |
+| `index.html`, `app.js`, `rebrand.css` | Painel público (rebrand Temporada, com seletor de ano) |
 | `admin.html`, `admin.js` | Área administrativa |
 | `common.js` | Funções compartilhadas |
 | `config.js` | URL e chave pública do Supabase (pode ser pública: a escrita é protegida por login e regras no banco) |
-| `style.css` | Identidade visual (cores da Hungria, fontes Barlow / Barlow Condensed) |
+| `style.css` | Visual do admin; identidade (cores da Hungria, fontes Barlow / Barlow Condensed) |
 | `logo.png`, `favicon.png` | Escudo do SERVA |
+| `vendor/three.min.js` | Three.js (MIT), bola 3D da abertura |
 | `vendor/supabase.js` | Biblioteca do Supabase (versão fixa, sem depender de CDN) |
 | `.github/workflows/publicar.yml` | Extrai automaticamente qualquer `.zip` enviado para a raiz e publica |
 | `.github/workflows/keepalive.yml` | Consulta o banco às segundas e quintas para o Supabase gratuito não pausar |
