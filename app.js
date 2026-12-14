@@ -85,11 +85,12 @@
     var q = quadroDe(p, n);
     if (!q) return null;
     var r = S.resultado(q);
-    return h("span", { class: "face" + (back ? " b" : "") },
-      h("small", null, S.nomeQuadro(p.tipo, n).toUpperCase() + " · " + S.NOME_RES[r].toUpperCase()),
+    return h("span", { class: "face res-" + r.toLowerCase() + (back ? " b" : "") },
+      h("small", null, S.nomeQuadro(p.tipo, n).toUpperCase()),
+      h("em", { class: "badge" }, S.NOME_RES[r].toUpperCase()),
       h("span", { class: "score" }, q.gols_pro + ":" + q.gols_contra),
       h("p", null, golsTxt(p.id, n)),
-      dica ? h("small", null, dica) : null);
+      dica ? h("small", { class: "dica" }, dica) : null);
   }
   function ultimoJogo(p) {
     var cabeca = h("h2", null, "Último jogo", h("em", null, p.adversario + " · " + S.fmtData(p.data)));

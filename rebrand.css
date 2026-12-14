@@ -101,3 +101,15 @@ footer a{color:var(--mut)}
 .nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:5px;border-radius:99px;background:#0d2117e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 40px #000a}
 .nav button{font:800 14px var(--b);color:var(--ink);background:none;border:0;border-radius:99px;padding:11px 20px;cursor:pointer}
 .nav button[aria-current=page]{background:linear-gradient(135deg,var(--red),#a3172b)}
+
+/* último jogo: centralizado, resultado em destaque */
+.face{text-align:center}
+.face.res-v{background:radial-gradient(120% 120% at 0 0,#23a066,#0b2c1b 72%)}
+.face.res-e{background:radial-gradient(120% 120% at 0 0,#b98b1c,#2b2208 72%)}
+.face.res-d{background:radial-gradient(120% 120% at 0 0,#c5283d,#2b0a11 72%)}
+.badge{display:inline-block;font:italic 900 clamp(22px,6vw,34px)/1 var(--d);font-stretch:70%;letter-spacing:.06em;padding:8px 22px;border-radius:99px;margin:12px 0 4px;background:#ffffff1f;box-shadow:inset 0 0 0 2px #ffffff55}
+.res-v .badge{background:#7fe0ab;color:#06241a;box-shadow:none}
+.res-e .badge{background:var(--gold);color:#241802;box-shadow:none}
+.res-d .badge{background:#ff7a88;color:#2b0a11;box-shadow:none}
+.face p{max-width:34ch;margin:12px auto 0}
+.face .dica{margin-top:16px;opacity:.7}
