@@ -113,3 +113,12 @@ footer a{color:var(--mut)}
 .res-d .badge{background:#ff7a88;color:#2b0a11;box-shadow:none}
 .face p{max-width:34ch;margin:12px auto 0}
 .face .dica{margin-top:16px;opacity:.7}
+
+/* faixa: nomes de quem jogou na temporada */
+.tick{background:linear-gradient(100deg,#a3172b,#e0364a 45%,#a3172b);padding:14px 0;box-shadow:0 20px 40px -20px #e0364a99,inset 0 1px 0 #ffffff40;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tick div{display:inline-flex;animation:run 70s linear infinite;font-size:0}
+.tick:hover div{animation-play-state:paused}
+.run{display:inline-flex;align-items:center;gap:22px;padding-right:22px}
+.run b{font:italic 900 clamp(22px,5.5vw,30px)/1 var(--d);font-stretch:70%;text-transform:uppercase;letter-spacing:.03em;color:#fff;text-shadow:0 2px 0 #0004}
+.run i{font-style:normal;font-size:14px;color:var(--gold);opacity:.95}
+.run .tt{font:800 11px var(--b);letter-spacing:.24em;color:#241802;background:var(--gold);padding:7px 14px;border-radius:99px}

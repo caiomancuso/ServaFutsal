@@ -207,8 +207,15 @@
 
   function cabecalho() {
     document.getElementById("yy").textContent = "Temporada " + year;
-    var t = "SERVA FUTSAL ★ DESDE 1959 ★ TEMPORADA " + year + " ★ ";
-    document.getElementById("tick").textContent = t + t + t + t;
+    var tk = document.getElementById("tick");
+    S.clear(tk);
+    var nomes = Q.atletas.filter(function (a) { return a.pres > 0; })
+      .map(function (a) { return a.nome; }).sort(function (a, b) { return a.localeCompare(b); });
+    for (var k = 0; k < 2; k++) {
+      var g = h("span", { class: "run" }, h("span", { class: "tt" }, "SERVA FUTSAL · TEMPORADA " + year), h("i", null, "★"));
+      nomes.forEach(function (n) { g.appendChild(h("b", null, n)); g.appendChild(h("i", null, "★")); });
+      tk.appendChild(g);
+    }
     $(".yl").forEach(function (e) { e.textContent = "Temporada " + year; });
     var anos = document.getElementById("years");
     S.clear(anos);
