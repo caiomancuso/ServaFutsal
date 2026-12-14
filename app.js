@@ -209,7 +209,7 @@
     document.getElementById("yy").textContent = "Temporada " + year;
     var tk = document.getElementById("tick");
     S.clear(tk);
-    var nomes = Q.atletas.filter(function (a) { return a.pres > 0; })
+    var nomes = Q.atletas.filter(function (a) { return a.ativo && a.pres > 0; })
       .map(function (a) { return a.nome; }).sort(function (a, b) { return a.localeCompare(b); });
     for (var k = 0; k < 2; k++) {
       var g = h("span", { class: "run" }, h("span", { class: "tt" }, "SERVA FUTSAL · TEMPORADA " + year), h("i", null, "★"));
