@@ -89,7 +89,7 @@ g1&&hc("MAIOR GOLEADA · 1º QUADRO",g1.x.gp+"x"+g1.x.gc,g1.p.adv,fd(g1.p.data))
 g2&&hc("MAIOR GOLEADA · 2º QUADRO",g2.x.gp+"x"+g2.x.gc,g2.p.adv,fd(g2.p.data)),
 hc("MAIOR SEQUÊNCIA",streak,"vitórias seguidas","no 1º quadro da Liga")].filter(Boolean).join("");
 var cards=arr.filter(function(a){return a.ativo&&a.pres>0}).sort(function(a,b){return b.g-a.g||a.nome.localeCompare(b.nome)}).map(function(a){var pc=Math.round(a.pres/nd*100);
-return'<button class="pc rv" data-n="'+esc(a.nome)+'"><div class="av" style="--p:'+pc+'"><span>'+esc(a.nome.slice(0,2).toUpperCase())+'</span></div><strong>'+esc(a.nome)+'</strong><b>'+a.g+'</b><small>gols · 1ºQ '+a.q1+' · 2ºQ '+a.q2+'</small>'+(a.ht?'<em>'+a.ht+' hat-trick'+(a.ht>1?'s':'')+'</em>':'')+'</button>'}).join("");
+return'<div class="pc rv"><div class="av" style="--p:'+pc+'"><span>'+esc(a.nome.slice(0,2).toUpperCase())+'</span></div><strong>'+esc(a.nome)+'</strong><b>'+a.g+'</b><small>gols · 1ºQ '+a.q1+' · 2ºQ '+a.q2+'</small>'+(a.ht?'<em>'+a.ht+' hat-trick'+(a.ht>1?'s':'')+'</em>':'')+'</div>'}).join("");
 function lista(order){return advA.sort(order).slice(0,5).map(function(k){return'<li><span>'+esc(k)+'</span><b>'+(order.f==="n"?adv[k].n+"x":adv[k].gp)+'</b></li>'}).join("")}
 var o1=function(a,b){return adv[b].n-adv[a].n||adv[b].gp-adv[a].gp};o1.f="n";var o2=function(a,b){return adv[b].gp-adv[a].gp};o2.f="g";
 var fest=out.map(function(p){var x=q(p,1);return'<div class="fest rv"><div><small style="letter-spacing:.2em;font-weight:800;font-size:10px">'+p.tipo.toUpperCase()+' · '+fd(p.data)+'</small><h3 style="font:italic 900 28px var(--d);font-stretch:70%;text-transform:uppercase">'+esc(p.adv)+'</h3></div><b>'+x.gp+':'+x.gc+'</b></div>'}).join("");
@@ -98,7 +98,7 @@ var app=document.getElementById("app");app.innerHTML=
 '<section class="rv"><h2>A temporada<em>mês a mês</em></h2><p class="sec-sub">Gols marcados em cada mês, com os sofridos na linha pontilhada.</p>'+chart()+'<div class="leg"><span><i style="background:#7fe0ab"></i>gols marcados</span><span><i style="background:#ff7a88"></i>gols sofridos</span></div></section>'+
 '<section class="rv"><h2>Duas equipes<em>Liga</em></h2><p class="sec-sub">Aproveitamento de cada quadro, separado, como a gente joga.</p><div class="orbs">'+orb(L1,0,"","1º quadro")+orb(L2,0,"r","2º quadro")+'</div></section>'+
 '<section class="rv"><h2>Hall<em>da temporada</em></h2><div class="hall">'+hall+'</div></section>'+
-'<section class="rv"><h2>Cada um<em>no seu cartão</em></h2><p class="sec-sub">Toque no seu para gerar a imagem e mandar no grupo.</p><div class="cards">'+cards+'</div></section>'+
+'<section class="rv"><h2>Cada um<em>no seu cartão</em></h2><p class="sec-sub">Gols, hat-tricks e presença de cada jogador na temporada.</p><div class="cards">'+cards+'</div></section>'+
 '<section class="rv"><h2>Adversários<em>do ano</em></h2><div class="adv"><div><h3>MAIS ENFRENTADOS</h3><ol style="padding:0">'+lista(o1)+'</ol></div><div><h3>MAIS GOLS MARCADOS</h3><ol style="padding:0">'+lista(o2)+'</ol></div></div></section>'+
 (fest?'<section class="rv"><h2>Festivais<em>e campeonatos</em></h2>'+fest+'</section>':'')+
 '<section class="rv" style="text-align:center"><h2 style="margin-bottom:8px">Bora pra<em style="display:inline">'+(+year+1)+'</em></h2><button class="share" id="sh">Baixar imagem do fechamento</button></section>';
@@ -107,8 +107,7 @@ s.querySelectorAll("[data-n]").forEach(function(el){var n=+el.getAttribute("data
 s.querySelectorAll(".orb").forEach(function(el){el.style.setProperty("--p",el.getAttribute("data-p"))})})},{threshold:.12});
 app.querySelectorAll(".rv").forEach(function(s){io.observe(s)});
 var nm=D.atletas.filter(function(a){return a.ativo&&A[a.id].pres>0}).map(function(a){return a.nome}).sort(function(a,b){return a.localeCompare(b)});
-  window.__fech = { geral: { ano: year, itens: [[nd, "jogos"], [gp, "gols"], [(gp - gc > 0 ? "+" : "") + (gp - gc), "saldo"]], linha: "1º quadro " + ap(L1) + "%  ·  2º quadro " + ap(L2) + "%", nome: "" }, jog: {} };
-  arr.forEach(function (a) { if (a.ativo && a.pres > 0) window.__fech.jog[a.nome] = { ano: year, nome: a.nome, itens: [[a.g, "gols"], [a.pres, "jogos"], [a.ht, "hat-tricks"]], linha: "1º quadro " + a.q1 + "  ·  2º quadro " + a.q2 }; });
+  window.__fech = { geral: { ano: year, itens: [[nd, "jogos"], [gp, "gols"], [(gp - gc > 0 ? "+" : "") + (gp - gc), "saldo"]], linha: "1º quadro " + ap(L1) + "%  ·  2º quadro " + ap(L2) + "%", nome: "" } };
   }
 
   function vazio() {
@@ -171,10 +170,10 @@ var nm=D.atletas.filter(function(a){return a.ativo&&A[a.id].pres>0}).map(functio
     }, "image/png");
   }
   document.addEventListener("click", function (e) {
-    var b = e.target.closest(".pc,#sh,#hist"); if (!b) return;
+    var b = e.target.closest("#sh,#hist"); if (!b) return;
     if (b.id === "hist") { toast("O histórico entra a partir de 2027"); return; }
     var d = window.__fech; if (!d) return;
-    var c = b.id === "sh" ? d.geral : d.jog[b.getAttribute("data-n")];
+    var c = d.geral;
     if (c) imagem(c).then(function (cv) { entrega(cv, "serva-" + (c.nome ? c.nome.toLowerCase().replace(/[^a-z0-9]+/g, "-") : "fechamento") + "-" + c.ano + ".png"); });
   });
 
