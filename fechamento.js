@@ -160,9 +160,8 @@ var nm=D.atletas.filter(function(a){return a.ativo&&A[a.id].pres>0}).map(functio
     });
     x.fillStyle = "#ffffff14"; arredonda(x, 90, 990, 900, 150, 60); x.fill();
     x.fillStyle = "#f4f1e8"; x.font = "800 38px " + B; x.fillText(c.linha, 540, 1080, 840);
-    x.fillStyle = "#93a89b"; x.font = "700 28px " + B; x.fillText("caiomancuso.github.io/ServaFutsal", 540, 1325);
     return new Promise(function (ok) {
-      var im = new Image(); im.onload = function () { x.save(); x.beginPath(); x.arc(540, 1225, 56, 0, 7); x.clip(); x.fillStyle = "#fff"; x.fill(); x.drawImage(im, 490, 1175, 100, 100); x.restore(); ok(cv); }; im.onerror = function () { ok(cv); }; im.src = "logo.png";
+      var im = new Image(); im.onload = function () { x.save(); x.beginPath(); x.arc(540, 1245, 56, 0, 7); x.clip(); x.fillStyle = "#fff"; x.fill(); x.drawImage(im, 490, 1195, 100, 100); x.restore(); ok(cv); }; im.onerror = function () { ok(cv); }; im.src = "logo.png";
     });
   }
   function entrega(cv, nome) {
