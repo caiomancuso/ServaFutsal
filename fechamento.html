@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERVA Futsal · Fechamento</title>
+<meta name="theme-color" content="#06110c">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,400..900;1,50..150,700..900&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="rebrand.css?v=8">
+<link rel="stylesheet" href="fechamento.css?v=1">
+</head>
+<body>
+<div class="bar">
+  <a href="index.html" aria-label="Voltar ao painel"><img class="crest" id="crest" alt="Escudo do SERVA" src="logo.png" width="64" height="64"></a>
+  <div class="years" id="years" role="group" aria-label="Temporada"></div>
+</div>
+<main>
+  <header class="hero">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="title">
+      <p id="kk">FECHAMENTO · FUTSAL</p>
+      <h1>Serva<span id="yy">Fechamento</span></h1>
+      <small>Uma temporada em jogos, gols e quem fez acontecer.</small>
+    </div>
+  </header>
+  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
+  <div id="app"><section class="empty"><p>Carregando…</p></section></div>
+  <section class="soon" id="soon" hidden><div class="ghost" id="ghost"></div><p style="color:var(--mut)">Quando virar o ano, o Histórico compara todas as temporadas aqui.</p></section>
+</main>
+<footer>SERVA Futsal · <a href="index.html">Voltar ao painel</a></footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="vendor/supabase.js"></script>
+<script src="config.js?v=3"></script>
+<script src="common.js?v=3"></script>
+<script src="vendor/three.min.js"></script>
+<script src="fechamento.js?v=2"></script>
+</body>
+</html>

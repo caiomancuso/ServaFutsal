@@ -122,3 +122,4 @@ footer a{color:var(--mut)}
 .run b{font:italic 900 clamp(22px,5.5vw,30px)/1 var(--d);font-stretch:70%;text-transform:uppercase;letter-spacing:.03em;color:#fff;text-shadow:0 2px 0 #0004}
 .run i{font-style:normal;font-size:14px;color:var(--gold);opacity:.95}
 .run .tt{font:800 11px var(--b);letter-spacing:.24em;color:#241802;background:var(--gold);padding:7px 14px;border-radius:99px}
+.share{display:inline-flex;gap:8px;align-items:center;font:800 13px var(--b);color:#241802;background:var(--gold);border:0;border-radius:99px;padding:13px 22px;cursor:pointer;margin-top:22px;box-shadow:0 14px 30px -12px #f2b632aa}

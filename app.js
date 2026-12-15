@@ -159,7 +159,9 @@
       ultimoJogo(Q.gs[0]),
       h("section", { class: "rv" }, h("h2", null, "Aproveitamento", h("em", null, "temporada " + year)), h("div", { class: "orbs" }, orbs)),
       artilharia(Q.atletas),
-      carrossel(Q.gs)
+      carrossel(Q.gs),
+      h("section", { class: "rv", style: "text-align:center" }, h("h2", { style: "margin-bottom:10px" }, "Fechamento", h("em", null, "temporada " + year)),
+        h("a", { class: "share", href: "fechamento.html", style: "text-decoration:none" }, "Ver o fechamento " + year))
     ].forEach(function (s) { if (s) { box.appendChild(s); io.observe(s); } });
     curva();
   }
