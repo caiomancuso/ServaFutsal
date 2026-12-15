@@ -31,3 +31,17 @@
 .toast.on{opacity:1}
 .years button.off{opacity:.55}
 .hero{min-height:88svh}
+
+/* cartões: centralizados, com destaque aos vencedores */
+.cards{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));align-items:stretch}
+.pc{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start}
+.pc strong,.pc b,.pc small,.pc em,.pc .des{width:100%;text-align:center}
+.pc .des{margin-top:12px;padding-top:10px;border-top:1px dashed #ffffff26;font-size:11px;font-weight:700;color:var(--gold);opacity:.9}
+.pc .med{font:800 11px var(--b);color:var(--mut);margin-bottom:8px;min-height:16px}
+.tits{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;align-items:center}
+.tits span{font:800 10px/1.2 var(--b);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:linear-gradient(135deg,#f6c453,#c8901a);color:#241802;box-shadow:0 6px 16px -6px #f2b632aa}
+.pc.win{background:radial-gradient(120% 90% at 50% 0,#6b4f0f,#143a28 55%,#091a12);box-shadow:0 0 0 1.5px #f2b63288,0 30px 50px -26px #f2b632aa}
+.pc.win b{text-shadow:0 0 24px #f2b632aa}
+.pc.win .av{background:conic-gradient(var(--gold) calc(var(--p)*1%),#ffffff14 0)}
+.pc.win::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 40%,#ffffff22 50%,transparent 60%) 0 0/250% 100%;animation:brilho 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes brilho{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}

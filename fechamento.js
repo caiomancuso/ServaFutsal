@@ -88,8 +88,13 @@ hc("RECORDE INDIVIDUAL",recG.n+" gols",recs.map(function(g){return nome[g.a].nom
 g1&&hc("MAIOR GOLEADA · 1º QUADRO",g1.x.gp+"x"+g1.x.gc,g1.p.adv,fd(g1.p.data)),
 g2&&hc("MAIOR GOLEADA · 2º QUADRO",g2.x.gp+"x"+g2.x.gc,g2.p.adv,fd(g2.p.data)),
 hc("MAIOR SEQUÊNCIA",streak,"vitórias seguidas","no 1º quadro da Liga")].filter(Boolean).join("");
-var cards=arr.filter(function(a){return a.ativo&&a.pres>0}).sort(function(a,b){return b.g-a.g||a.nome.localeCompare(b.nome)}).map(function(a){var pc=Math.round(a.pres/nd*100);
-return'<div class="pc rv"><div class="av" style="--p:'+pc+'"><span>'+esc(a.nome.slice(0,2).toUpperCase())+'</span></div><strong>'+esc(a.nome)+'</strong><b>'+a.g+'</b><small>gols · 1ºQ '+a.q1+' · 2ºQ '+a.q2+'</small>'+(a.ht?'<em>'+a.ht+' hat-trick'+(a.ht>1?'s':'')+'</em>':'')+'</div>'}).join("");
+var ativos=arr.filter(function(a){return a.ativo&&a.pres>0}).sort(function(a,b){return b.g-a.g||a.nome.localeCompare(b.nome)});
+var tit={};function dar(k,rot){var mx=Math.max.apply(null,ativos.map(function(a){return a[k]}));if(mx<=0)return;ativos.forEach(function(a){if(a[k]===mx)(tit[a.id]=tit[a.id]||[]).push(rot)})}
+dar("g","👑 Artilheiro");dar("q1","🥇 Craque do 1º quadro");dar("q2","🥇 Craque do 2º quadro");dar("ht","🎩 Rei dos hat-tricks");dar("best","💥 Recorde em um jogo");
+var med=["","🥈","🥉"];
+var cards=ativos.map(function(a,i){var pc=Math.round(a.pres/nd*100),t=tit[a.id]||[],win=t.length>0,pos=i>0&&i<3&&a.g>0?'<span class="med">'+med[i]+' '+(i+1)+'º em gols</span>':'';
+var desafio=a.g>0?'Desafio 2027: passar de '+a.g+' gols':'Desafio 2027: o primeiro gol';
+return'<div class="pc rv'+(win?' win':'')+'">'+(win?'<div class="tits">'+t.map(function(x){return'<span>'+x+'</span>'}).join("")+'</div>':pos)+'<div class="av" style="--p:'+pc+'"><span>'+esc(a.nome.slice(0,2).toUpperCase())+'</span></div><strong>'+esc(a.nome)+'</strong><b>'+a.g+'</b><small>gols · 1ºQ '+a.q1+' · 2ºQ '+a.q2+'</small>'+(a.ht?'<em>'+a.ht+' hat-trick'+(a.ht>1?'s':'')+'</em>':'')+'<p class="des">'+desafio+'</p></div>'}).join("");
 function lista(order){return advA.sort(order).slice(0,5).map(function(k){return'<li><span>'+esc(k)+'</span><b>'+(order.f==="n"?adv[k].n+"x":adv[k].gp)+'</b></li>'}).join("")}
 var o1=function(a,b){return adv[b].n-adv[a].n||adv[b].gp-adv[a].gp};o1.f="n";var o2=function(a,b){return adv[b].gp-adv[a].gp};o2.f="g";
 var fest=out.map(function(p){var x=q(p,1);return'<div class="fest rv"><div><small style="letter-spacing:.2em;font-weight:800;font-size:10px">'+p.tipo.toUpperCase()+' · '+fd(p.data)+'</small><h3 style="font:italic 900 28px var(--d);font-stretch:70%;text-transform:uppercase">'+esc(p.adv)+'</h3></div><b>'+x.gp+':'+x.gc+'</b></div>'}).join("");
@@ -98,7 +103,7 @@ var app=document.getElementById("app");app.innerHTML=
 '<section class="rv"><h2>A temporada<em>mês a mês</em></h2><p class="sec-sub">Gols marcados em cada mês, com os sofridos na linha pontilhada.</p>'+chart()+'<div class="leg"><span><i style="background:#7fe0ab"></i>gols marcados</span><span><i style="background:#ff7a88"></i>gols sofridos</span></div></section>'+
 '<section class="rv"><h2>Duas equipes<em>Liga</em></h2><p class="sec-sub">Aproveitamento de cada quadro, separado, como a gente joga.</p><div class="orbs">'+orb(L1,0,"","1º quadro")+orb(L2,0,"r","2º quadro")+'</div></section>'+
 '<section class="rv"><h2>Hall<em>da temporada</em></h2><div class="hall">'+hall+'</div></section>'+
-'<section class="rv"><h2>Cada um<em>no seu cartão</em></h2><p class="sec-sub">Gols, hat-tricks e presença de cada jogador na temporada.</p><div class="cards">'+cards+'</div></section>'+
+'<section class="rv"><h2>Cada um<em>no seu cartão</em></h2><p class="sec-sub">Os craques do ano em destaque. Agora é olhar para 2027 e buscar mais.</p><div class="cards">'+cards+'</div></section>'+
 '<section class="rv"><h2>Adversários<em>do ano</em></h2><div class="adv"><div><h3>MAIS ENFRENTADOS</h3><ol style="padding:0">'+lista(o1)+'</ol></div><div><h3>MAIS GOLS MARCADOS</h3><ol style="padding:0">'+lista(o2)+'</ol></div></div></section>'+
 (fest?'<section class="rv"><h2>Festivais<em>e campeonatos</em></h2>'+fest+'</section>':'')+
 '<section class="rv" style="text-align:center"><h2 style="margin-bottom:8px">Bora pra<em style="display:inline">'+(+year+1)+'</em></h2><button class="share" id="sh">Baixar imagem do fechamento</button></section>';
