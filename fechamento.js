@@ -109,7 +109,7 @@ var app=document.getElementById("app");app.innerHTML=
 '<section class="rv" style="text-align:center"><h2 style="margin-bottom:8px">Bora pra<em style="display:inline">'+(+year+1)+'</em></h2><button class="share" id="sh">Baixar imagem do fechamento</button></section>';
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var s=e.target;s.classList.add("in");io.unobserve(s);
 s.querySelectorAll("[data-n]").forEach(function(el){var n=+el.getAttribute("data-n"),t0=performance.now();(function f(now){var k=still?1:Math.min(1,(now-t0)/1400);el.textContent=(n>0&&el.parentNode.lastChild.textContent==="saldo de gols"?"+":"")+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)});
-s.querySelectorAll(".orb").forEach(function(el){el.style.setProperty("--p",el.getAttribute("data-p"))})})},{threshold:.12});
+s.querySelectorAll(".orb").forEach(function(el){el.style.setProperty("--p",el.getAttribute("data-p"))})})},{threshold:0,rootMargin:"0px 0px -6% 0px"});
 app.querySelectorAll(".rv").forEach(function(s){io.observe(s)});
 var nm=D.atletas.filter(function(a){return a.ativo&&A[a.id].pres>0}).map(function(a){return a.nome}).sort(function(a,b){return a.localeCompare(b)});
   window.__fech = { geral: { ano: year, itens: [[nd, "jogos"], [gp, "gols"], [(gp - gc > 0 ? "+" : "") + (gp - gc), "saldo"]], linha: "1º quadro " + ap(L1) + "%  ·  2º quadro " + ap(L2) + "%", nome: "" } };
